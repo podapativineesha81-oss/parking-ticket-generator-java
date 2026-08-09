@@ -1,0 +1,49 @@
+import java.util.Scanner;
+
+public class ParkingTicketGenerator {
+
+    public static double calculateFee(int hours) {
+        if (hours <= 0) {
+            return 0;
+        } else if (hours <= 2) {
+            return 30;
+        } else if (hours <= 5) {
+            return 60;
+        } else if (hours <= 8) {
+            return 100;
+        } else {
+            return 150;
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.println("===== Parking Ticket Generator =====");
+
+        System.out.print("Enter vehicle number: ");
+        String vehicleNumber = scanner.nextLine();
+
+        System.out.print("Enter vehicle type: ");
+        String vehicleType = scanner.nextLine();
+
+        System.out.print("Enter parking duration (hours): ");
+        int hours = scanner.nextInt();
+
+        if (hours < 0) {
+            System.out.println("Invalid parking duration.");
+        } else {
+            double fee = calculateFee(hours);
+
+            System.out.println("\n========== PARKING TICKET ==========");
+            System.out.println("Vehicle Number : " + vehicleNumber);
+            System.out.println("Vehicle Type   : " + vehicleType);
+            System.out.println("Duration       : " + hours + " hour(s)");
+            System.out.println("------------------------------------");
+            System.out.printf("Parking Fee    : %.2f%n", fee);
+            System.out.println("====================================");
+        }
+
+        scanner.close();
+    }
+}
